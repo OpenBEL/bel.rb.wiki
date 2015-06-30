@@ -5,17 +5,11 @@ https://github.com/OpenBEL/bel.rb[bel.rb] provides ruby tools to process BEL dat
 How to explore this wiki:
 
 * Want to get up and running with the tools?
-
     * Start with Overview followed by Getting Started.
-
 * Want to learn what bel.rb provides and how it is designed?
-
     * Start with Overview followed by Design.
-
 * Want to extend bel.rb and contribute?
-
     * Start with Design followed by Contributing. 
-
 
 ### Contents
 
