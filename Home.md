@@ -1,6 +1,6 @@
 This wiki contains everything needed to learn and use the bel ruby library (e.g. bel.rb). You will find information on the capabilities, design, and how to get started using the tools.
 
-https://github.com/OpenBEL/bel.rb[bel.rb] provides ruby tools to process BEL data from the command line or through a Ruby API. For example you can read/write, validate, filter, and transform your BEL knowledge based on your needs.
+[https://github.com/OpenBEL/bel.rb](bel.rb) provides ruby tools to process BEL data from the command line or through a Ruby API. For example you can read/write, validate, filter, and transform your BEL knowledge based on your needs.
 
 How to explore this wiki:
 
