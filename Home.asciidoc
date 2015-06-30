@@ -13,7 +13,9 @@ How to explore this wiki:
   * Start with Overview followed by Design.
 
 * Want to extend bel.rb and contribute?
+
   * Start with Design followed by Contributing. 
+
 
 ### Contents
 
