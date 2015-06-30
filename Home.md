@@ -9,25 +9,18 @@ How to explore this wiki:
 * Want to learn what bel.rb provides and how it is designed?
     * Start with Overview followed by Design.
 * Want to extend bel.rb and contribute?
-
     * Start with Design followed by Contributing. 
 
 ### Contents
 
 * Overview
-
   * Features
   * Tour
-
 * Getting Started
-
   * Run from the command line
   * Write an application using bel.rb
-
 * Design
 * Extensions
-
   * Create a Format Extension
   * Create a Transform Function
-
 * Contributing
