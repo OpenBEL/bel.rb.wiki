@@ -7,6 +7,22 @@ New formats for reading and writing BEL [Evidence](http://www.rubydoc.info/gems/
 2. Register a formatter using [BEL::Extension::Format.register_formatter](http://www.rubydoc.info/gems/bel/BEL/Extension/Format#register_formatter-class_method).
 3. Load your extension by id with [BEL::Extension.load_extension(:my_format)](http://www.rubydoc.info/gems/bel/BEL/Extension#load_extension-class_method).
 
+### Included format extensions
+
+The bel gem includes format extensions for the following:
+
+* [BEL Script](https://github.com/OpenBEL/bel.rb/blob/83883f04b/lib/bel/extensions/bel.rb)
+  * Supports read and write of BEL Script version 1.0.
+* [JGF](https://github.com/OpenBEL/bel.rb/blob/83883f04b/lib/bel/extensions/jgf.rb)
+  * Supports read and write of BEL networks in [JSON Graph Format](http://jsongraphformat.info/).
+* [JSON Evidence](https://github.com/OpenBEL/bel.rb/blob/83883f04b/lib/bel/extensions/json/json.rb)
+  * Supports read and write of BEL Evidence conforming to the [JSON Evidence schema](http://next.belframework.org/schema/evidence.schema.json).
+* [BEL RDF](https://github.com/OpenBEL/bel.rb/blob/83883f04b/lib/bel/extensions/rdf/rdf.rb)
+  * Supports read and write of BEL RDF.
+* [XBEL](https://github.com/OpenBEL/bel.rb/blob/83883f04b/lib/bel/extensions/xbel.rb)
+  * Supports read and write of XBEL version 1.0.
+
+
 ### Format Extension
 
 The following is a skeleton format extension for the example format:
