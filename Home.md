@@ -21,6 +21,6 @@ How to explore this wiki:
   * Write an application using bel.rb
 * Design
 * Extensions
-  * [Format Extensions](#Format-Extensions)
+  * [[Format Extensions]]
   * Transform Function
 * Contributing
