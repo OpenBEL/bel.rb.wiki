@@ -4,7 +4,7 @@ The following is a skeleton format extension for an example format:
 
 [source,ruby]
 ----
-require 'bel' # <1>
+require 'bel' // <1>
 
 # Open the BEL::Extension::Format module.
 module BEL::Extension::Format
