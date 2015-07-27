@@ -13,7 +13,7 @@ module BEL::Extension::Format
     include Formatter
 
     # unique id symbol
-    def id
+    def id ## <2>
       :example
     end
 
