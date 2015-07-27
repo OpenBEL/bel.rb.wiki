@@ -1,6 +1,6 @@
 New formats for reading and writing BEL [Evidence](http://www.rubydoc.info/gems/bel/BEL/Model/Evidence) can be supported by adding a [format extension](http://www.rubydoc.info/gems/bel/BEL/Extension/Format). A format extension is expected to read data as BEL Evidence and write BEL Evidence as data.
 
-The following is a skeleton format extension for an example format:
+The following is a skeleton format extension for the example format:
 
 [source,ruby]
 ----
