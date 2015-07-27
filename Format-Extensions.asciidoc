@@ -61,3 +61,4 @@ module BEL::Extension::Format
 end
 ----
 <1> Require bel from your LOAD_PATH.
+<2> Test
