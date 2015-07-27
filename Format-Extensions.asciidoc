@@ -4,7 +4,7 @@ The following is a skeleton format extension for an example format:
 
 [source,ruby]
 ----
-require 'bel' # <1>
+require 'bel'
 
 # Open the BEL::Extension::Format module.
 module BEL::Extension::Format
@@ -12,34 +12,16 @@ module BEL::Extension::Format
   class FormatExample
     include Formatter
 
-    # unique id symbol
-    def id ## <2>
+    def id
       :example
     end
 
-    # array of media type symbols
-    def media_types
-      %i(application/example)
-    end
-
-    # array of file extension symbols
-    def file_extensions
-      %i(ex)
-    end
-
     # Read Evidence objects from data encoded in the Example format.
-    # If the caller passes a block then yield each Evidence object
-    # otherwise return them. The return is expected to be iterated
-    # which allows for unbuffered, lazy streams.
     def deserialize(data, &block)
-      # Your deserialization code here. For example return an object that
-      # yields EvidenceObject(s) when the "each" method is called.
       ExampleToEvidenceYielder.new(data)
     end
 
     # Write Evidence objects to data encoded in the Example format.
-    # Objects may be an unbuffered, lazy stream so iterate it and write
-    # to the writer parameter.
     def serialize(objects, writer = StringIO.new, options = {})
       EvidenceToExampleYielder.new(objects).each { |example_encoded_object|
         writer << "#{example_encoded_object}"
@@ -60,5 +42,3 @@ module BEL::Extension::Format
   register_formatter(FormatExample.new)
 end
 ----
-<1> Require bel from your LOAD_PATH.
-<2> Test
