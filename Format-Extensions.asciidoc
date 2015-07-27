@@ -42,8 +42,8 @@ module BEL::Extension::Format
     # Objects may be an unbuffered, lazy stream so iterate it and write
     # to the writer parameter.
     def serialize(objects, writer = StringIO.new, options = {})
-      EvidenceToExampleYielder.new(objects).each { |bel_part|
-        writer << "#{bel_part}"
+      EvidenceToExampleYielder.new(objects).each { |example_encoded_object|
+        writer << "#{example_encoded_object}"
         writer.flush
       }
     end
