@@ -1,54 +1,64 @@
 New formats for reading and writing BEL [Evidence](http://www.rubydoc.info/gems/bel/BEL/Model/Evidence) can be supported by adding a [format extension](http://www.rubydoc.info/gems/bel/BEL/Extension/Format). A format extension is expected to read data as BEL Evidence and write BEL Evidence as data.
 
-The following is a skeleton format extension:
+The following is a skeleton format extension for an example format:
 
 [source,ruby]
 ----
+# Require bel from your LOAD_PATH.
 require 'bel'
 
+# Open the BEL::Extension::Format module.
 module BEL::Extension::Format
 
-  class FormatBEL
-
+  class FormatExample
     include Formatter
 
-    ID          = :bel
-    MEDIA_TYPES = %i(application/bel)
-    EXTENSIONS  = %i(bel)
-    
+    # unique id symbol
     def id
-      ID
+      :example
     end
 
+    # array of media type symbols
     def media_types
-      MEDIA_TYPES
+      %i(application/example)
     end
 
+    # array of file extension symbols
     def file_extensions
-      EXTENSIONS
+      %i(ex)
     end
 
+    # Read Evidence objects from data encoded in the Example format.
+    # If the caller passes a block then yield each Evidence object
+    # otherwise return them. The return is expected to be iterated
+    # which allows for unbuffered, lazy streams.
     def deserialize(data, &block)
-      EvidenceYielder.new(data)
+      # Your deserialization code here. For example return an object that
+      # yields EvidenceObject(s) when the "each" method is called.
+      ExampleToEvidenceYielder.new(data)
     end
 
+    # Write Evidence objects to data encoded in the Example format.
+    # Objects may be an unbuffered, lazy stream so iterate it and write
+    # to the writer parameter.
     def serialize(objects, writer = StringIO.new, options = {})
-      BELYielder.new(objects).each { |bel_part|
+      EvidenceToExampleYielder.new(objects).each { |bel_part|
         writer << "#{bel_part}"
         writer.flush
       }
     end
   end
 
-  class EvidenceYielder
-    # snip
+  class ExampleToEvidenceYielder
+    # Your implementation for reading Example data to Evidence objects.
   end
 
-  class BELYielder
-    # snip
+  class EvidenceToExampleYielder
+    # Your implementation for writing Evidence objects to Example data.
   end
 
-  register_formatter(FormatBEL.new)
+  # register your Example format extension with BEL
+  register_formatter(FormatExample.new)
 end
 ----
 
