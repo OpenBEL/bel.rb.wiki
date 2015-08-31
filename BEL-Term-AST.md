@@ -1,6 +1,6 @@
 *Examples*
 
-Simple BEL term:
+Simple protein term:
 
     p(HGNC:AKT1)
 
@@ -20,3 +20,26 @@ Simple BEL term:
 >         .-----++------.          .--+ +--. 
 >         |             |          |       | 
 >     pfx(HGNC)     val(AKT1)     NULL    NULL
+
+
+Modified protein term:
+
+    p(SFAM:"STAT5 Family",pmod(P,Y,694))
+
+>                TERM                        
+>                +  +                        
+>                |  |                        
+>         .------+  +------.                 
+>         |                |                 
+>       fx(p)             ARG                
+>                         + +                
+>                         | |                
+>                .--------+ +----------------.     
+>                |                           |     
+>               NV                          ARG    
+>               ++                          + +    
+>               ||                          | |    
+>         .-----++------.                .--+ +--. 
+>         |             |                |       | 
+>     pfx(SFAM)     val(STAT5 Family)   NULL    NULL
+
