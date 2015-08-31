@@ -1,8 +1,8 @@
-*Description*
+### Description
 
 
 
-*Examples*
+### Examples
 
 Simple protein term:
 
