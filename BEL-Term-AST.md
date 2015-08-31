@@ -41,5 +41,23 @@ Modified protein term:
 >               ||                          | |    
 >         .-----++------.                .--+ +--. 
 >         |             |                |       | 
->     pfx(SFAM)     val(STAT5 Family)   NULL    NULL
-
+>     pfx(SFAM)     val(STAT5 Family)   TERM    ARG
+>                                       +  +
+>                                       |  |
+>                                    .--+  +--.
+>                                    |        |
+>                                  fx(pmod)  ARG
+>                                            + +
+>                                            | |
+>                             .--------------+ +--.
+>                             |                   |
+>                            NV                  ARG
+>                            ++                  + +
+>                            ||                  | |
+>                         .--++--.            .--+ +--.
+>                         |      |            |       |
+>                     pfx(NULL)  P           NV      ARG
+>
+>
+>
+>
