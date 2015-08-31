@@ -55,6 +55,8 @@ Open up an irb (or pry) session and try:
     #   ARG[0]
     #     (null)
     #     (null)
+
+Additional screen recording showing how to call the parser - https://asciinema.org/a/25762
     
 ### Design
 
