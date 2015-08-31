@@ -1,6 +1,10 @@
 ### Description
 
+A parser exists that will recognize different types of BEL expressions. The types that are currently recognized are:
 
+- value (e.g. `AKT1`)
+- namespaced value (e.g. `HGNC:AKT1`)
+- term (e.g. `p(AKT1)`, `p(HGNC:AKT1)`, `tscript(p(HGNC:AKT1, pmod(S,Y,694))`)
 
 ### Examples
 
