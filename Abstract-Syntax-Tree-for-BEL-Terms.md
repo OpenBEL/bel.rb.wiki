@@ -58,7 +58,9 @@ Open up an irb (or pry) session and try:
     
 ### Design
 
+### API
 
+### Use Cases
 
 ### Visual Examples
 
