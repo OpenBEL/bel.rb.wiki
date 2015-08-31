@@ -39,14 +39,14 @@ Modified protein term:
 >               NV                          ARG    
 >               ++                          + +    
 >               ||                          | |    
->         .-----++------.                .--+ +--. 
->         |             |                |       | 
->     pfx(SFAM)     val(STAT5 Family)   TERM    ARG
->                                       +  +
->                                       |  |
->                                    .--+  +--.
->                                    |        |
->                                  fx(pmod)  ARG
+>         .-----++------.                .--+ +-----------. 
+>         |             |                |                | 
+>     pfx(SFAM)     val(STAT5 Family)   TERM             ARG
+>                                       +  +             + +
+>                                       |  |             | |
+>                                    .--+  +--.       .--+ +--.
+>                                    |        |       |       |
+>                                  fx(pmod)  ARG     NULL    NULL
 >                                            + +
 >                                            | |
 >                             .--------------+ +--.
@@ -54,10 +54,19 @@ Modified protein term:
 >                            NV                  ARG
 >                            ++                  + +
 >                            ||                  | |
->                         .--++--.            .--+ +--.
->                         |      |            |       |
->                     pfx(NULL)  P           NV      ARG
->
+>                         .--++--.            .--+ +---------------.
+>                         |      |            |                    |
+>                     pfx(NULL)  P           NV                   ARG
+>                                            ++                   + +
+>                                            ||                   | |
+>                                         .--++--.             .--+ +----------.
+>                                         |      |             |               |
+>                                     pfx(NULL)  Y            NV              ARG
+>                                                             ++              + +
+>                                                             ||              | |
+>                                                          .--++--.        .--+ +--.
+>                                                          |      |        |       |
+>                                                      pfx(NULL) 694      NULL    NULL
 >
 >
 >
