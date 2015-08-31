@@ -26,6 +26,36 @@ With this example notice that:
 - A complete argument (ARG) was recognized that happened to be a Namespace Value (NV) token. It's character position interval was `(2, 11]`.
 - An argument (ARG) exists with two NULL children. This leaf node signifies the exclusive end of the argument list. Additionally by having this right child it preserves the structure of a binary tree (parent nodes always have only two children).
 
+### Getting Started
+
+Install bel.rb from the [term_ast branch](https://github.com/OpenBEL/bel.rb/tree/term_ast) using:
+
+    git clone git@github.com:OpenBEL/bel.rb.git
+    cd bel.rb
+    git checkout -b term_ast
+    gem build bel.gemspec
+    gem install bel-0.3.3.gem
+
+Open up an irb (or pry) session and try:
+
+    require 'bel'
+
+    # Returns an Abstract Syntax Tree that you can traverse.
+    BEL::Parser.parse('AKT1')
+    => #<BEL::LibBEL::BelAst:0x000000035adea0>
+    # You can also print to a flattened string for debugging.
+    BEL::LibBEL.bel_print_ast(BEL::Parser.parse('AKT1'))
+    => ARG[1] NV[1][0, 4] pfx((null)) val(AKT1)[0, 4] ARG[0] (null) (null)
+
+    # Structured as a tree it would be:
+    # ARG[1]
+    #   NV[1][0, 4]
+    #     pfx((null))
+    #     val(AKT1)[0, 4]
+    #   ARG[0]
+    #     (null)
+    #     (null)
+    
 ### Design
 
 
