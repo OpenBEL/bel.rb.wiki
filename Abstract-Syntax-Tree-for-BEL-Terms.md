@@ -56,8 +56,8 @@ Open up an irb (or pry) session and try:
     #     (null)
     #     (null)
 
-Additional screen recording showing how to call the parser - https://asciinema.org/a/25762
-    
+[Screen recording](https://asciinema.org/a/25762) showing examples of expression parsing with `BEL::Parser`.
+
 ### Design
 
 ### API
