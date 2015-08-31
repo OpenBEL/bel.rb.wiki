@@ -59,14 +59,14 @@ Modified protein term:
 >                     pfx(NULL)  P           NV             ARG
 >                                            ++             + +
 >                                            ||             | |
->                                         .--++--.       .--+ +----------.
->                                         |      |       |               |
->                                     pfx(NULL)  Y      NV              ARG
->                                                       ++              + +
->                                                       ||              | |
->                                                    .--++--.        .--+ +--.
->                                                    |      |        |       |
->                                                pfx(NULL) 694      NULL    NULL
+>                                         .--++--.       .--+ +-------.
+>                                         |      |       |            |
+>                                     pfx(NULL)  Y      NV           ARG
+>                                                       ++           + +
+>                                                       ||           | |
+>                                                    .--++--.     .--+ +--.
+>                                                    |      |     |       |
+>                                                pfx(NULL) 694   NULL    NULL
 >
 >
 >
