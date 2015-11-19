@@ -56,3 +56,7 @@ end
 ```
 
 Now we can define BEL Script and XBEL plugins.
+
+## Complete Example
+
+The [bel.rb-search-sqlite](https://github.com/OpenBEL/bel.rb-search-sqlite) repository contains a Resource Search plugin for bel.rb. It highlights the minimal files and conventions needed to plug-in to bel.rb.
