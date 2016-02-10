@@ -135,12 +135,141 @@ A warning will be outputted to standard error when an annotation URL cannot be r
 
 ##### Support different types of serialization within the BEL Script translator ([Issue #98][98])
 
-The BEL Script translator did not correctly serialize annotations using the `SET` and `UNSET` records. This issue was addressed by include three serialization strategies. An example best describes the three options:
+The BEL Script translator did not correctly serialize annotations using the `SET` and `UNSET` records. This issue was addressed by include three serialization strategies. An example best describes the three options.
 
-**discreet**
+Given the following BEL Script:
+
+```
+##################################################################################
+# Statements Section
+
+SET STATEMENT_GROUP = "Group 17079"
+
+SET Anatomy = endometrium
+SET Evidence = "The molecular basis for differential P450arom expression in endometriosis and eutopic endometrium stromal cells was studied. Two critical regulatory regions one being the -214/-100 bp (protein binding to a nuclear receptor half-site NRHS, AGGTCA) proximal region and the other a -517/ -214 (an imperfect cAMP response element TGCACGTCA) distal region was identified. COUP-TF (both isoform I and II) transcripts were present in both eutopic endometrial and endometriotic tissues, whereas SF-1 transcripts were detected in all endometriotic tissues. In addition a dose-dependent direct competition between SF-1 and COUP-TF for occupancy of the NRHS was seen, to which SF-1 bound with a higher affinity. Finally, overexpression of SF-1 in eutopic endometrial and endometriotic cells strikingly potentiated baseline and cAMP-induced activities of -517 promoter II construct, whereas overexpression of COUP-TF almost completely abolished these activities. Thus COUP-TF might be one of the factors responsible for the inhibition of P450arom expression in eutopic endometrial stromal cells, which lack SF-1 expression in the majority (80%) of the samples."
+SET Species = 9606
+SET Citation = {"PubMed","Mol Endocrinol 1999 Feb 13(2) 239-53","9973254","","",""}
+
+p(HGNC:NR2F1) decreases p(HGNC:CYP19A1)
+
+UNSET STATEMENT_GROUP
+
+SET STATEMENT_GROUP = "Group 17080"
+
+SET Evidence = "Activation of Stat5 by cytokines that share a common gamma receptor subunit, IL-2, IL-7, and IL-15"
+SET Species = 9606
+SET Citation = {"PubMed","J Immunol 1999 Feb 1 162(3) 1261-9","9973378","","",""}
+
+p(HGNC:IL2) increases tscript(p(SFAM:"STAT5 Family"))
+
+SET Evidence = "IL-4 suppressed activation of DNA binding and tyrosine phosphorylation of the transcription factor Stat5 by IL-2, and suppressed the expression of the IL-2-inducible genes CD25, CIS, the PGE2 receptor, and cytokine responsive (CR) genes CR1 and CR8."
+
+p(HGNC:IL4) decreases p(SFAM:"STAT5 Family",pmod(P,Y))
+
+SET Evidence = "proliferative responses to IL-2 were augmented in IL-4-cultured cells, and activation of proliferative pathways leading to activation of mitogen activated protein kinases, induction of expression of Myc, Fos, Pim-1, and cyclin D3, and decreased levels of the cyclin-dependent kinase inhibitor p27 were intact."
+
+p(HGNC:IL2) increases kin(p(SFAM:"MAPK Erk1/2 Family"))
+
+SET Evidence = "was suppressed by preculture in IL-4. Activation of the Jak1 and Jak3 kinases that are proximal to Stat5 in the IL-2-Jak-STAT signaling pathway was suppressed, and this correlated with inhibition of IL-2Rbeta subunit expression"
+
+p(HGNC:IL4) decreases (p(HGNC:IL2) increases tscript(p(SFAM:"STAT5 Family")))
+
+UNSET STATEMENT_GROUP
+```
+
+The **discreet** serialization isolates each statement using `SET` and `UNSET` records. It trades off duplicating annotations for explicit context with each statement:
+
+```
+###############################################
+# Statements Section
+SET Citation = {"PubMed", "Mol Endocrinol 1999 Feb 13(2) 239-53", "9973254", "", "", ""}
+SET Evidence = "The molecular basis for differential P450arom expression in endometriosis and eutopic endometrium stromal cells was studied. Two critical regulatory regions one being the -214/-100 bp (protein binding to a nuclear receptor half-site NRHS, AGGTCA) proximal region and the other a -517/ -214 (an imperfect cAMP response element TGCACGTCA) distal region was identified. COUP-TF (both isoform I and II) transcripts were present in both eutopic endometrial and endometriotic tissues, whereas SF-1 transcripts were detected in all endometriotic tissues. In addition a dose-dependent direct competition between SF-1 and COUP-TF for occupancy of the NRHS was seen, to which SF-1 bound with a higher affinity. Finally, overexpression of SF-1 in eutopic endometrial and endometriotic cells strikingly potentiated baseline and cAMP-induced activities of -517 promoter II construct, whereas overexpression of COUP-TF almost completely abolished these activities. Thus COUP-TF might be one of the factors responsible for the inhibition of P450arom expression in eutopic endometrial stromal cells, which lack SF-1 expression in the majority (80%) of the samples."
+SET Anatomy = endometrium
+SET Species = 9606
+p(HGNC:NR2F1) decreases p(HGNC:CYP19A1)
+
+UNSET Anatomy
+SET Citation = {"PubMed", "J Immunol 1999 Feb 1 162(3) 1261-9", "9973378", "", "", ""}
+SET Evidence = "Activation of Stat5 by cytokines that share a common gamma receptor subunit, IL-2, IL-7, and IL-15"
+SET Species = 9606
+p(HGNC:IL2) increases tscript(p(SFAM:"STAT5 Family"))
+
+SET Citation = {"PubMed", "J Immunol 1999 Feb 1 162(3) 1261-9", "9973378", "", "", ""}
+SET Evidence = "IL-4 suppressed activation of DNA binding and tyrosine phosphorylation of the transcription factor Stat5 by IL-2, and suppressed the expression of the IL-2-inducible genes CD25, CIS, the PGE2 receptor, and cytokine responsive (CR) genes CR1 and CR8."
+SET Species = 9606
+p(HGNC:IL4) decreases p(SFAM:"STAT5 Family",pmod(P,Y))
+
+SET Citation = {"PubMed", "J Immunol 1999 Feb 1 162(3) 1261-9", "9973378", "", "", ""}
+SET Evidence = "proliferative responses to IL-2 were augmented in IL-4-cultured cells, and activation of proliferative pathways leading to activation of mitogen activated protein kinases, induction of expression of Myc, Fos, Pim-1, and cyclin D3, and decreased levels of the cyclin-dependent kinase inhibitor p27 were intact."
+SET Species = 9606
+p(HGNC:IL2) increases kin(p(SFAM:"MAPK Erk1/2 Family"))
+
+SET Citation = {"PubMed", "J Immunol 1999 Feb 1 162(3) 1261-9", "9973378", "", "", ""}
+SET Evidence = "was suppressed by preculture in IL-4. Activation of the Jak1 and Jak3 kinases that are proximal to Stat5 in the IL-2-Jak-STAT signaling pathway was suppressed, and this correlated with inhibition of IL-2Rbeta subunit expression"
+SET Species = 9606
+p(HGNC:IL4) decreases (p(HGNC:IL2) increases tscript(p(SFAM:"STAT5 Family")))
+```
+
+The **topdown** serialization adds `SET` and `UNSET` records as necessary to minimize duplication of BEL annotations. This results in the smallest file size:
+
+```
+###############################################
+# Statements Section
+SET Citation = {"PubMed", "Mol Endocrinol 1999 Feb 13(2) 239-53", "9973254", "", "", ""}
+SET Evidence = "The molecular basis for differential P450arom expression in endometriosis and eutopic endometrium stromal cells was studied. Two critical regulatory regions one being the -214/-100 bp (protein binding to a nuclear receptor half-site NRHS, AGGTCA) proximal region and the other a -517/ -214 (an imperfect cAMP response element TGCACGTCA) distal region was identified. COUP-TF (both isoform I and II) transcripts were present in both eutopic endometrial and endometriotic tissues, whereas SF-1 transcripts were detected in all endometriotic tissues. In addition a dose-dependent direct competition between SF-1 and COUP-TF for occupancy of the NRHS was seen, to which SF-1 bound with a higher affinity. Finally, overexpression of SF-1 in eutopic endometrial and endometriotic cells strikingly potentiated baseline and cAMP-induced activities of -517 promoter II construct, whereas overexpression of COUP-TF almost completely abolished these activities. Thus COUP-TF might be one of the factors responsible for the inhibition of P450arom expression in eutopic endometrial stromal cells, which lack SF-1 expression in the majority (80%) of the samples."
+SET Anatomy = endometrium
+SET Species = 9606
+p(HGNC:NR2F1) decreases p(HGNC:CYP19A1)
+
+UNSET Anatomy
+SET Citation = {"PubMed", "J Immunol 1999 Feb 1 162(3) 1261-9", "9973378", "", "", ""}
+SET Evidence = "Activation of Stat5 by cytokines that share a common gamma receptor subunit, IL-2, IL-7, and IL-15"
+p(HGNC:IL2) increases tscript(p(SFAM:"STAT5 Family"))
+
+SET Evidence = "IL-4 suppressed activation of DNA binding and tyrosine phosphorylation of the transcription factor Stat5 by IL-2, and suppressed the expression of the IL-2-inducible genes CD25, CIS, the PGE2 receptor, and cytokine responsive (CR) genes CR1 and CR8."
+p(HGNC:IL4) decreases p(SFAM:"STAT5 Family",pmod(P,Y))
+
+SET Evidence = "proliferative responses to IL-2 were augmented in IL-4-cultured cells, and activation of proliferative pathways leading to activation of mitogen activated protein kinases, induction of expression of Myc, Fos, Pim-1, and cyclin D3, and decreased levels of the cyclin-dependent kinase inhibitor p27 were intact."
+p(HGNC:IL2) increases kin(p(SFAM:"MAPK Erk1/2 Family"))
+
+SET Evidence = "was suppressed by preculture in IL-4. Activation of the Jak1 and Jak3 kinases that are proximal to Stat5 in the IL-2-Jak-STAT signaling pathway was suppressed, and this correlated with inhibition of IL-2Rbeta subunit expression"
+p(HGNC:IL4) decreases (p(HGNC:IL2) increases tscript(p(SFAM:"STAT5 Family")))
+```
+
+The **citation** serialization groups BEL Nanopubs by citation using `SET STATEMENT_GROUP` and `UNSET STATEMENT_GROUP` records. It reduces duplicate BEL annotations within the scope of a `STATEMENT_GROUP`:
+
+```
+###############################################
+# Statements Section
+SET STATEMENT_GROUP = 9973254
+SET Citation = {"PubMed", "Mol Endocrinol 1999 Feb 13(2) 239-53", "9973254", "", "", ""}
+SET Evidence = "The molecular basis for differential P450arom expression in endometriosis and eutopic endometrium stromal cells was studied. Two critical regulatory regions one being the -214/-100 bp (protein binding to a nuclear receptor half-site NRHS, AGGTCA) proximal region and the other a -517/ -214 (an imperfect cAMP response element TGCACGTCA) distal region was identified. COUP-TF (both isoform I and II) transcripts were present in both eutopic endometrial and endometriotic tissues, whereas SF-1 transcripts were detected in all endometriotic tissues. In addition a dose-dependent direct competition between SF-1 and COUP-TF for occupancy of the NRHS was seen, to which SF-1 bound with a higher affinity. Finally, overexpression of SF-1 in eutopic endometrial and endometriotic cells strikingly potentiated baseline and cAMP-induced activities of -517 promoter II construct, whereas overexpression of COUP-TF almost completely abolished these activities. Thus COUP-TF might be one of the factors responsible for the inhibition of P450arom expression in eutopic endometrial stromal cells, which lack SF-1 expression in the majority (80%) of the samples."
+SET Anatomy = endometrium
+SET Species = 9606
+p(HGNC:NR2F1) decreases p(HGNC:CYP19A1)
+
+UNSET STATEMENT_GROUP
 
 
+SET STATEMENT_GROUP = 9973378
+SET Citation = {"PubMed", "J Immunol 1999 Feb 1 162(3) 1261-9", "9973378", "", "", ""}
+SET Evidence = "Activation of Stat5 by cytokines that share a common gamma receptor subunit, IL-2, IL-7, and IL-15"
+SET Species = 9606
+p(HGNC:IL2) increases tscript(p(SFAM:"STAT5 Family"))
 
+SET Evidence = "IL-4 suppressed activation of DNA binding and tyrosine phosphorylation of the transcription factor Stat5 by IL-2, and suppressed the expression of the IL-2-inducible genes CD25, CIS, the PGE2 receptor, and cytokine responsive (CR) genes CR1 and CR8."
+p(HGNC:IL4) decreases p(SFAM:"STAT5 Family",pmod(P,Y))
+
+SET Evidence = "proliferative responses to IL-2 were augmented in IL-4-cultured cells, and activation of proliferative pathways leading to activation of mitogen activated protein kinases, induction of expression of Myc, Fos, Pim-1, and cyclin D3, and decreased levels of the cyclin-dependent kinase inhibitor p27 were intact."
+p(HGNC:IL2) increases kin(p(SFAM:"MAPK Erk1/2 Family"))
+
+SET Evidence = "was suppressed by preculture in IL-4. Activation of the Jak1 and Jak3 kinases that are proximal to Stat5 in the IL-2-Jak-STAT signaling pathway was suppressed, and this correlated with inhibition of IL-2Rbeta subunit expression"
+p(HGNC:IL4) decreases (p(HGNC:IL2) increases tscript(p(SFAM:"STAT5 Family")))
+
+UNSET STATEMENT_GROUP
+```
+
+The default serialization is **citation**. This option cannot currently be configured from the *bel translate* subcommand, only by accessing the translator in ruby (passing the `:serialization` option). This limitation will be addressed soon.
 <br/><br/>
 
 [0.5.0]:    https://github.com/OpenBEL/bel.rb/compare/0.4.2...0.5.0
