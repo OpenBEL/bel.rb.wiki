@@ -5,7 +5,7 @@ The following is a tutorial on how to create a translator that plugs in to bel.r
 This tutorial follows the creation of a TAB-separated translator plugin for BEL Nanopubs. The example code repository is located at [OpenBEL/bel.rb-translator-example][OpenBEL/bel.rb-translator-example]. You can retrieve clone it using *git*:
 
 ```
-git clone https://github.com/OpenBEL/bel.rb.git
+git clone https://github.com/OpenBEL/bel.rb-translator-example
 ```
 
 Tutorial requirements:
