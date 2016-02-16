@@ -15,7 +15,7 @@ Tutorial requirements:
 Tutorial steps:
 - [Create your project directory](#create-your-project-directory)
 - [Describe your project as a Ruby gem](#describe-your-project-as-a-ruby-gem)
-- [Create a Ruby file for your translator](#create-a-ruby-file-for-your-translator)
+- [Create a Ruby file for your translator plugin](#create-a-ruby-file-for-your-translator-plugin)
 - [Implement read functionality](#implement-read-functionality)
 - [Implement write functionality](#implement-write-functionality)
 - [Package your project as a Ruby gem](#package-your-project-as-a-ruby-gem)
