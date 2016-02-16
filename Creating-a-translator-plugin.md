@@ -1,5 +1,3 @@
-# Creating a translator plugin
-
 The following is a tutorial on how to create a translator that plugs in to bel.rb. Read [What are translators?][What are translators?] to learn about what a translator is and why you might want one.
 
 This tutorial follows the creation of a TAB-separated translator plugin for BEL Nanopubs. The example code repository is located at [OpenBEL/bel.rb-translator-example][OpenBEL/bel.rb-translator-example]. You can retrieve clone it using *git*:
