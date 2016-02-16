@@ -1,3 +1,9 @@
+**WARNING: Out-of-date**
+
+See [Creating a translator plugin](https://github.com/OpenBEL/bel.rb/wiki/Creating-a-translator-plugin).
+
+----
+
 New formats for reading and writing BEL [Evidence](http://www.rubydoc.info/gems/bel/BEL/Model/Evidence) can be supported by adding a [format extension](http://www.rubydoc.info/gems/bel/BEL/Extension/Format). A format extension is expected to read data as BEL Evidence and write BEL Evidence as data.
 
 ### Quickstart (for the ~~impatient~~ eager)
