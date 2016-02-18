@@ -20,7 +20,7 @@ How to explore this wiki:
   * Run from the command line
   * Write an application using bel.rb
 * Design
-* [Plugins][Plugins in bel.rb]
+* [[Plugins]]
   * Translators
     * [[Using translators]]
     * [[Creating a translator plugin]]
