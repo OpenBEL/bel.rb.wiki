@@ -10,6 +10,8 @@ If you know that each evidence's references are consistent you can enable stream
 
 Additional options are provided for writing BEL:
 - `write_header=false` will not output the document header (defaults to true)
-- `serialization=<discrete,topdown,citation>` will choose a serialization strategy for writing BEL Script. See [Version 5.0][Version 5.0] for details on serialization strategies.
+- `serialization=<discrete,topdown,citation>` will choose a serialization strategy for writing BEL Script.
+
+See [Version 5.0][Version 5.0] for details on serialization strategies.
 
 [Version 5.0]: https://github.com/OpenBEL/bel.rb/wiki/Version-0.5.0
