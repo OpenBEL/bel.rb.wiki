@@ -1,4 +1,4 @@
-**WARNING: Out-of-date**
+**WARNING: Obsolete**
 
 See [Creating a translator plugin](https://github.com/OpenBEL/bel.rb/wiki/Creating-a-translator-plugin).
 
