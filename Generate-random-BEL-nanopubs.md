@@ -1,12 +1,12 @@
 Starting with [bel.rb 0.5.0](https://github.com/OpenBEL/bel.rb/releases/tag/0.5.0) you can generate random BEL nanopubs.
 
-First you will want to install the latest bel.rb with:
+First you will need to install the latest *bel* gem with:
 
 ```bash
 gem install bel 
 ```
 
-Then you will can use the *bel generate* command to create random BEL nanopubs.
+Then use the *bel generate* command to create random BEL nanopubs.
 
 ```bash
 $ bel generate --help
